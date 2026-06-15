@@ -1,0 +1,44 @@
+enum CertificateSource {
+  PORTAL
+  SOCIETY
+}
+
+type Certificate {
+  id: String!
+  source: CertificateSource!
+  title: String!
+  credits: Float!
+  organization: String
+  dateIssued: String!
+  mediaId: String
+  media: Media
+  fieldOfStudy: StudyField
+  userId: String!
+  user: User
+}
+
+type CertificatePagingResult {
+  pagingMeta: PagingMetaResult
+  data: [Certificate]
+}
+
+type TotalCreditsResult {
+  totalCredits: Float!
+  ethicsCredits: Float!
+  technicalCredits: Float!
+  nonTechnicalCredits: Float!
+}
+
+type SyncSocietyCertificatesResult {
+  count: Int!
+}
+
+type Mutation {
+  syncSocietyCertificates: SyncSocietyCertificatesResult!
+  deleteCertificate(id: Int!): Boolean
+}
+
+type Query {
+  certificates(pagination: PagingInput): CertificatePagingResult
+  totalCredits: TotalCreditsResult
+}

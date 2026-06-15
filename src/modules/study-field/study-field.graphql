@@ -1,0 +1,38 @@
+enum StudyFieldType {
+  TECHNICAL
+  NON_TECHNICAL
+}
+
+type StudyField {
+  id: String!
+  name: String!
+  type: StudyFieldType!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type StudyFieldPagingResult {
+  pagingMeta: PagingMetaResult
+  data: [StudyField]
+}
+
+type Query {
+  studyFields(pagination: PagingInput): StudyFieldPagingResult
+  studyField(id: Int!): StudyField
+}
+
+input CreateStudyFieldInput {
+  name: String!
+  type: StudyFieldType!
+}
+
+input UpdateStudyFieldInput {
+  name: String
+  type: StudyFieldType
+}
+
+type Mutation {
+  createStudyField(input: CreateStudyFieldInput!): StudyField
+  updateStudyField(id: Int!, input: UpdateStudyFieldInput!): StudyField
+  deleteStudyField(id: Int!): Boolean
+}

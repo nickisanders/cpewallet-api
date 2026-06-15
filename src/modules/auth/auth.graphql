@@ -1,0 +1,10 @@
+input SyncUserInput {
+  email: String!
+  privyId: String!
+  walletAddress: String
+  cpaLicenseNumber: String
+}
+
+type Mutation {
+  syncUser(input: SyncUserInput!): User!
+}

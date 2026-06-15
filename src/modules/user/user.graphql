@@ -1,0 +1,53 @@
+type User {
+  id: String!
+  email: String
+  societyEmail: String
+  privyId: String
+  firstName: String
+  lastName: String
+  profilePicture: String
+  phoneNumber: String
+  introduction: String
+  cpaLicenseNumber: String
+}
+
+type PublicCertificate {
+  title: String!
+  organization: String
+  dateIssued: String!
+  fieldOfStudy: String
+}
+
+type PublicProfile {
+  firstName: String
+  lastName: String
+  introduction: String
+  certificates: [PublicCertificate!]!
+}
+
+type ProfileSharing {
+  isPublic: Boolean!
+  shareToken: String
+}
+
+type Query {
+  users: [User]
+  user: User
+  publicProfile(token: String!): PublicProfile
+  myProfileSharing: ProfileSharing
+}
+
+input UpdateUserInput {
+  firstName: String
+  lastName: String
+  profilePicture: String
+  phoneNumber: String
+  introduction: String
+  societyEmail: String
+}
+
+type Mutation {
+  updateUser(input: UpdateUserInput!): User
+  setMyProfileSharing(enabled: Boolean!): ProfileSharing
+  regenerateMyProfileShareToken: ProfileSharing
+}

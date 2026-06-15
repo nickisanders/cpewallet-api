@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgis/postgis
+    restart: always
+    environment:
+      - POSTGRES_DB=rhh
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    container_name: postgres
+    volumes:
+      - ./data/postgis:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    container_name: nest-pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=pgadmin4
+    ports:
+      - '5050:80'
+    depends_on:
+      - db
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nest-api
+    environment:
+      - APP_NAME=rhh
+      - APP_VERSION=01
+      - APP_HOST_NAME=localhost
+      - JWT_SECRET=123456789012345678901234568
+      - POSTGRESS_DB_NAME=rhh
+      - POSTGRESS_DB_HOST=db
+      - POSTGRESS_DB_PORT=5432
+      - POSTGRESS_DB_USER=postgres
+      - POSTGRESS_DB_PASSWORD=postgres
+      - CORS_HEADERS=content-type
+      - APP_PORT=3100
+    ports:
+      - '3100:3100'
+    depends_on:
+      - db
+    volumes:
+      - .:/app

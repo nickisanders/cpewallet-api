@@ -1,0 +1,32 @@
+# Use a lightweight image for building the NestJS application
+FROM node:alpine AS builder
+
+# Set working directory
+WORKDIR /app
+
+# Copy package.json and yarn.lock
+COPY package.json ./
+
+# Install dependencies using Yarn
+RUN yarn install --frozen-lockfile
+
+# Copy the rest of the application code (including src)
+COPY . .
+
+# Build the NestJS application (adjust for your build command)
+RUN yarn run build
+
+# Switch to a smaller runtime image for production
+FROM node:alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy the built artifacts from the builder stage
+COPY --from=builder /app/dist /app
+
+# Expose the port where your NestJS application listens (adjust if needed)
+EXPOSE 3200
+
+# Start the NestJS application (adjust for your start command)
+CMD [ "yarn", "run", "start:dev" ]

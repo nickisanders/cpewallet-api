@@ -1,0 +1,60 @@
+type Jurisdiction {
+  id: String!
+  code: String!
+  name: String!
+  totalCreditsRequired: Float!
+  ethicsCreditsRequired: Float!
+  reportingPeriodMonths: Int!
+  maxCarryoverCredits: Float!
+  ethicsCarryoverAllowed: Boolean!
+  nanoLearningCreditCap: Float
+  createdAt: String!
+  updatedAt: String!
+}
+
+type JurisdictionPagingResult {
+  pagingMeta: PagingMetaResult
+  data: [Jurisdiction]
+}
+
+type Query {
+  jurisdictions(pagination: PagingInput): JurisdictionPagingResult
+  jurisdiction(id: Int!): Jurisdiction
+  myJurisdictions: [Jurisdiction]
+}
+
+input CreateJurisdictionInput {
+  code: String!
+  name: String!
+  totalCreditsRequired: Float!
+  ethicsCreditsRequired: Float
+  reportingPeriodMonths: Int!
+  maxCarryoverCredits: Float
+  ethicsCarryoverAllowed: Boolean
+  nanoLearningCreditCap: Float
+}
+
+input UpdateJurisdictionInput {
+  code: String
+  name: String
+  totalCreditsRequired: Float
+  ethicsCreditsRequired: Float
+  reportingPeriodMonths: Int
+  maxCarryoverCredits: Float
+  ethicsCarryoverAllowed: Boolean
+  nanoLearningCreditCap: Float
+}
+
+type Mutation {
+  createJurisdiction(input: CreateJurisdictionInput!): Jurisdiction
+  updateJurisdiction(id: Int!, input: UpdateJurisdictionInput!): Jurisdiction
+  deleteJurisdiction(id: Int!): Boolean
+  addMyJurisdiction(jurisdictionId: Int!): Jurisdiction
+  removeMyJurisdiction(jurisdictionId: Int!): Boolean
+  # periodStartDate is nullable: passing null clears the per-CPA override and
+  # reverts to the jurisdiction default anchor.
+  setMyJurisdictionPeriodStart(
+    jurisdictionId: Int!
+    periodStartDate: String
+  ): Boolean
+}

@@ -1,0 +1,22 @@
+type ComplianceStatus {
+  jurisdiction: Jurisdiction!
+  periodStart: String!
+  periodEnd: String!
+  totalCreditsRequired: Float!
+  earnedThisPeriod: Float!
+  carriedIn: Float!
+  effectiveCredits: Float!
+  remainingCredits: Float!
+  ethicsRequired: Float!
+  ethicsEarnedThisPeriod: Float!
+  ethicsRemaining: Float!
+  projectedCarryOut: Float!
+  priorPeriodStart: String!
+  priorPeriodEnd: String!
+  priorPeriodEarned: Float!
+}
+
+type Query {
+  # Always resolves to a (possibly empty) array of non-null entries.
+  myComplianceStatus: [ComplianceStatus!]!
+}

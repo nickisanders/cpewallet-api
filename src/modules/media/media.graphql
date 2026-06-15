@@ -1,0 +1,12 @@
+type Media {
+  id: String!
+  url: String!
+  type: MediaType!
+  name: String
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  AUDIO
+}

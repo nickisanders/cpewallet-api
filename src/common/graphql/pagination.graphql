@@ -1,0 +1,37 @@
+enum OrderDir {
+  ASC
+  DESC
+}
+
+# Input object for paging, ordering, and searching
+input PagingInput {
+  # Size of page
+  limit: Int
+
+  # Number to skip.  PageNumber x PageSize
+  skip: Int
+
+  # String path to apply ordering. Example: name or user.name or user.books.name
+  orderBy: String
+
+  # String to indicate sorting direction
+  orderByDir: OrderDir
+
+  # A search string to search in all fields.  This is not implemented yet
+  search: String
+}
+
+# Paging meta result
+type PagingMetaResult {
+  # Total number of items matching the query
+  count: Int
+
+  # The starting index
+  startIndex: Int
+
+  # Then final index
+  endIndex: Int
+
+  # True if it has another page, false otherwise
+  hasNextPage: Boolean
+}
